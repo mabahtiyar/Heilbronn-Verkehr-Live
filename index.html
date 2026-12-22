@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05080b"><title>Heilbronn Verkehr Live</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#05080b;color:#f5f7fa;font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px 20px 14px;max-width:980px;margin:auto}h1{font-size:clamp(25px,5vw,40px);letter-spacing:.18em;margin:8px 0 4px}
+small,.muted{color:#8e9aa5}.eyebrow{letter-spacing:.28em;color:#aab5bf;font-size:11px}
+.wrap{max-width:980px;margin:auto;padding:0 16px 40px}
+.map{height:390px;border:1px solid #29323b;border-radius:22px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 52% 50%,#18232b 0,#0a1117 47%,#05080b 78%)}
+.map svg{width:100%;height:100%;position:absolute;inset:0}.pin{position:absolute;left:54%;top:48%;width:18px;height:18px;border:3px solid white;border-radius:50%;box-shadow:0 0 10px #fff,0 0 30px #dcefff}
+.pin:after{content:"";position:absolute;inset:-12px;border:1px solid #dcefff;border-radius:50%;opacity:.6}
+.maplabel{position:absolute;left:58%;top:43%;font-size:11px;letter-spacing:.18em;background:#0a1018dd;border:1px solid #52616d;padding:9px 12px;border-radius:8px}
+.coords{position:absolute;left:16px;bottom:16px;padding:12px 14px;background:#070c12dd;border:1px solid #53616b;border-radius:12px;font-size:12px;letter-spacing:.12em}
+.section{margin-top:24px}.section h2{font-size:14px;letter-spacing:.22em;color:#b8c2ca}
+.buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.button{background:#101820;border:1px solid #33414b;border-radius:13px;color:white;padding:15px 12px;text-align:left;font-weight:650;font-size:15px}
+.button span{display:block;color:#9aa8b2;font-size:12px;font-weight:400;margin-top:4px}
+.reports{display:grid;gap:10px}.report{border:1px solid #29343d;border-radius:13px;padding:13px;background:#0b1117}
+.tag{font-size:11px;letter-spacing:.12em;color:#d9e2e8}.note{font-size:12px;color:#8e9aa5;margin-top:5px}
+.foot{font-size:12px;color:#84919b;line-height:1.5;margin-top:24px}
+@media(min-width:650px){.buttons{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body>
+<header><div class="eyebrow">VERKEHRSMELDUNGEN · REGION HEILBRONN</div><h1>HEILBRONN</h1><div class="muted">Heilbronn · Neckarsulm</div></header>
+<main class="wrap">
+<div class="map" aria-label="Schematische dunkle Karte von Heilbronn">
+<svg viewBox="0 0 900 390" preserveAspectRatio="xMidYMid slice">
+<g fill="none" stroke="#24323d" stroke-width="1.2" opacity=".8">
+<path d="M-20 65 L180 115 320 60 510 130 700 75 940 145M-30 130L180 180 360 125 560 200 760 145 930 220M-30 220L170 255 360 205 560 280 760 220 940 300M-20 320L190 350 370 300 560 365 770 310 940 370"/>
+<path d="M80 -20L120 410M180 -20L220 410M300 -20L330 410M420 -20L450 410M550 -20L580 410M680 -20L700 410M800 -20L820 410"/>
+</g><path d="M-30 270 C120 205 180 330 300 255 S500 145 600 210 760 315 940 220" fill="none" stroke="#334d5b" stroke-width="22" opacity=".55"/>
+<path d="M-30 270 C120 205 180 330 300 255 S500 145 600 210 760 315 940 220" fill="none" stroke="#587080" stroke-width="1.5" opacity=".8"/>
+<g fill="none" stroke="#1b2932" stroke-width="2"><path d="M30 30L850 350M0 350L850 30M250 0L650 390M0 180L900 180"/></g>
+</svg><div class="pin"></div><div class="maplabel">49°09′N · 9°13′E<br><small>HEILBRONN, GERMANY</small></div><div class="coords">49°09′N &nbsp; 9°13′E<br><small>SCHEMATISCHE KARTE</small></div>
+</div>
+<section class="section"><h2>MELDUNG ERSTELLEN</h2><div class="buttons">
+<button class="button" data-type="Unfall">🔴 Unfall<span>Unfallstelle melden</span></button>
+<button class="button" data-type="Stau">🟠 Stau<span>Verkehrsbehinderung</span></button>
+<button class="button" data-type="Baustelle">🟡 Baustelle<span>Baustelle melden</span></button>
+<button class="button" data-type="Panne">⚠️ Panne<span>Fahrzeugpanne</span></button>
+<button class="button" data-type="Gefahrenstelle">⚡ Gefahrenstelle<span>Gefahr auf der Straße</span></button>
+<button class="button" data-type="Polizeipräsenz">🔵 Polizeipräsenz<span>Hinweis melden</span></button>
+</div></section>
+<section class="section"><h2>DEMO-MELDUNGEN</h2><div id="reports" class="reports"><div class="report"><div class="tag">DEMO · NOCH KEINE ECHTEN MELDUNGEN</div><div class="note">Meldungen werden in dieser Vorschau nur auf deinem Gerät angezeigt.</div></div></div></section>
+<p class="foot">Entwickelt von <strong>Mehmet Ali Bahtiyar</strong> · Heilbronn Verkehr Live.</p><p class="foot">Erste Design-Demo. Die Karte ist schematisch; Meldungen werden noch nicht an andere Nutzer übertragen oder live verifiziert. Bitte während der Fahrt nicht bedienen.</p>
+</main>
+<script>
+document.querySelectorAll('[data-type]').forEach(b=>b.addEventListener('click',()=>{
+ const r=document.createElement('div');r.className='report';const t=document.createElement('div');t.className='tag';
+ t.textContent='NEUE DEMO-MELDUNG · '+b.dataset.type.toUpperCase();const n=document.createElement('div');n.className='note';
+ n.textContent='Gerade eben · Heilbronn/Neckarsulm · lokal in dieser Vorschau';r.append(t,n);document.getElementById('reports').prepend(r);
+}));
+</script></body></html>
